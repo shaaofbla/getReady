@@ -69,7 +69,16 @@
     {
         "selector": "edge",
         "style" : {
-            "curve-style": "straight-triangle"
+            "curve-style": "round-taxi",
+            "width": "1px"
+        }
+    },
+    {
+        "selector": "[edgeLevel = 3]",
+        "style": {
+            "label": "data(targetLevel)",
+            "font-size": "8"
+
         }
     },
     {

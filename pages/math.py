@@ -10,7 +10,7 @@ cyto.load_extra_layouts()
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-file_path = os.path.join(BASE_DIR, 'data', 'mathElementsUp.json')
+file_path = os.path.join(BASE_DIR, 'data', 'mathElements.json')
 with open(file_path, "r") as file:
     default_elements = json.load(file)
 file.close()

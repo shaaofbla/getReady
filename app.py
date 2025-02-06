@@ -67,6 +67,6 @@ def toggle_navbar(is_opened):
 
 
 if __name__ == "__main__":
-    app.run_server(__name__, debug=False)
-    #app.run_server(debug=True)
+    #app.run_server(__name__, debug=True)
+    app.run_server(debug=True)
     
