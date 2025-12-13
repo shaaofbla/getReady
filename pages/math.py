@@ -10,7 +10,7 @@ cyto.load_extra_layouts()
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-file_path = os.path.join(BASE_DIR, 'data', 'mathElements.json')
+file_path = os.path.join(BASE_DIR, 'data', 'mathElements_withField.json')
 with open(file_path, "r") as file:
     default_elements = json.load(file)
 file.close()
@@ -54,17 +54,19 @@ layout = html.Div([
             ),
             dmc.Col(
                 dmc.Tabs(
-                    [
+                    id = "tabs-math",
+                    value = "explorer",
+                    children=[
                         dmc.TabsList(
                             [
-                                dmc.Tab("Explorer", value="explorer"),
-                                dmc.Tab("Compare", value="compare")
+                                dmc.Tab("Profil", value="explorer"),
+                                dmc.Tab("Vergleichen", value="compare")
                             ]
                         ),
                         dmc.TabsPanel(
                             [
                                 dmc.Select(
-                                label="Beruf",
+                                label="Wähle einen Beruf",
                                 placeholder="Wähle einen Beruf",
                                 id="profile-select",
                                 value="all",
@@ -72,30 +74,19 @@ layout = html.Div([
                                 data=profilesLabelsSelectData
                                 ),
                                 html.Div(
-                                    dmc.CheckboxGroup(
+                                    dmc.RadioGroup(
                                         id = "select-fields-math",
                                         label = "Felder",
-                                        orientation="horizontal",
-    
-                                        offset="md",
-                                        children=dmc.Group(
-                                                [
-                                                dmc.Checkbox(label="Zahlen und Variable", value="ZuV", style= {
-                                                    "accent-color" : "#05C793",
-                                                    "background-color" : "#05C793",
-                                                    "border-color" : "#05C793",
-                                                    "color" : "#05C793",
-                                                    }),
-                                                dmc.Checkbox(label="Form und Raum", value="FuR", style= {
-                                                    "color" : "##f7a1b2",
-                                                    }),
-                                                dmc.Checkbox(label="Grössen, Funktionen, Daten und Zufall", value="GFDuZ",style= {
-                                                    "color" : "#FFCE5C",
-                                                    }),
-                                            ],
-                                            mt=10
-                                        ),
-                                        value=["ZuV", "FuR", "GFDuZ"]
+                                        orientation="vertical",
+                                        value = "all",
+                                        
+                                        children=[
+                                            dmc.Radio(label="Alle Felder", value="all", color="black"),
+                                            dmc.Radio(label="Zahlen und Variablen", value="ZuV", color="green"),
+                                            dmc.Radio(label="Form und Raum", value="FuR", color="blue"),
+                                            dmc.Radio(label="Grössen, Funktionen, Daten und Zufall", value="GFDuZ", color="orange")
+                                                
+                                                ],
                                     )
                                 ),
                                 dmc.Button("Generate SVG", id="generate-svg-button"),
@@ -136,20 +127,44 @@ layout = html.Div([
 @callback(
     Output('cytoscape-view', 'elements', allow_duplicate=True),
     Input('select-fields-math', 'value'),
+    Input('profile-select', 'value'),
+    Input('tabs-math', 'value'),
     prevent_initial_call = True
 )
-def select_fields(value):
+def select_fields(value, profile, tab):
     print(value)
+    print(profile)
+    print(tab)
     elements = []
-    for val in value:
+    # Filter elements by field
+    if value != "all":
         for element in default_elements:
+            print(element)
+            if 'field' in element['data']:
+                if value == element['data']['field']:
+                    elements.append(element)
+    else:
+        elements = default_elements
+    print(len(elements))
+    if profile == "all":
+        return elements
+    
+    new_elements = []
+    targetIds = []
 
-            if val in element['data']['id']:
-                elements.append(element)
-                print(element['data']['id'])
-                print(val in element['data']['id'])
-    return elements
-
+    # Further filter by profile
+    for element in elements:
+        if element['type'] == 'node' and element['data']['level'] == 3:
+            if profile in element['data']['profile']:
+                new_elements.append(element)
+                targetIds.append(element['data']['id'])
+        elif element['type'] == 'node' and element['data']['level'] <= 2:
+            new_elements.append(element)
+            targetIds.append(element['data']['id'])
+        elif element['type'] == 'edge':
+            if  element['data']['target'] in targetIds:
+                new_elements.append(element)
+    return new_elements
 
 
 @callback(
@@ -179,23 +194,23 @@ def compare_profiles(value1, value2):
     removed_elements = []
     for id in profiles:
         if (value1 in profiles[id] and value2 in profiles[id]):
-            print("add to profileAB:")
+            #print("add to profileAB:")
             leafNodes[id]['data']['classes'] = "both"
-            print(leafNodes[id])
-            print("\n")
+            #print(leafNodes[id])
+            #print("\n")
             new_elements.append(leafNodes[id])
         elif (value1 in profiles[id]):
-            print("add to profile A")
+            #print("add to profile A")
             leafNodes[id]['data']['classes'] = "A"
-            print(leafNodes[id])
+            #print(leafNodes[id])
             new_elements.append(leafNodes[id])
-            print("\n")
+            #print("\n")
         elif (value2 in profiles[id]):
-            print("add to profile B")
+            #print("add to profile B")
             leafNodes[id]['data']['classes'] = "B"
-            print(leafNodes[id])
+            #print(leafNodes[id])
             new_elements.append(leafNodes[id])
-            print("\n")
+            #print("\n")
         else:
             removed_elements.append(leafNodes[id])
 

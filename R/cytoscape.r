@@ -7,18 +7,19 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
 
 library(RCy3)
 
-  nodes <- data.frame(id=c("node 0","node 1","node 2","node 3"),
-             group=c("A","A","B","B"), # categorical strings
-             score=as.integer(c(20,10,15,5)), # integers
-             stringsAsFactors=FALSE)
-  edges <- data.frame(source=c("node 0","node 0","node 0","node 2"),
-             target=c("node 1","node 2","node 3","node 3"),
-             interaction=c("inhibits","interacts","activates","interacts"),  # optional
-             weight=c(5.1,3.0,5.2,9.9), # numeric
-             stringsAsFactors=FALSE)
+nods_path = "nodes_math.csv"
+edges_path = "edges_math.csv"
+nodes <- data.frame(read.csv(nods_path))
+edges <- data.frame(read.csv(edges_path))
+
+
 
 createNetworkFromDataFrames(nodes, edges)
+importVisualStyles("stylesheet.xml")
 
-layoutNetwork("force-directed")
+setVisualStyle("math")
 
-exportImage("cytoscape_network", type="PDF", width=8.27, height=11.69, units="in")
+
+layoutNetwork("preset")
+
+exportImage("cytoscape_network", type="PDF", height=8.27, width=11.69, units="in")

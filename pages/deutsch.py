@@ -66,14 +66,14 @@ layout = html.Div([
                     children=[
                         dmc.TabsList(
                             [
-                                dmc.Tab("Explorer", value="explorer"),
-                                dmc.Tab("Compare", value="compare")
+                                dmc.Tab("Profil", value="explorer"),
+                                dmc.Tab("Vergleichen", value="compare")
                             ]
                         ),
                         dmc.TabsPanel(
                             [
                                 dmc.Select(
-                                label="Beruf",
+                                label="Wähle einen Beruf",
                                 placeholder="Wähle einen Beruf",
                                 id="profile-select-deutsch",
                                 value="all",
@@ -137,11 +137,12 @@ layout = html.Div([
         Input('tabs-deutsch', 'value'),
         prevent_initial_call=True
 )
+## This is of no use
 def annotationHandling(value):
     if value == "compare":
         return default_elements
     else:
-        return default_elements
+        return default_elements 
 
 @callback(
     Output('cytoscape-view-deutsch', 'stylesheet',allow_duplicate=True),
@@ -208,7 +209,6 @@ def select_fields(value, profile, tab):
 
     # Filter elements by profile
     for element in elements:
-
         if element['type'] == 'node' and element['data']['level'] == 3:
             if profile in element['data']['profile']:
                 new_elements.append(element)
