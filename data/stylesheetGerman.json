@@ -64,7 +64,7 @@
         "selector": "[level < '3']",
         "style": {
             "shape": "ellipse",
-            "content": "-",
+            "content": ".",
             "font-size": "1"
         }
     },

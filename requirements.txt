@@ -4,3 +4,6 @@ dash-table
 dash_cytoscape
 pandas
 gunicorn
+svglib
+reportlab
+pillow

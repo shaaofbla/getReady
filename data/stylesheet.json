@@ -11,7 +11,7 @@
             "height": "label",
             "background-color": "blue",
             "shape": "ellipse",
-            "padding": "6px"
+            "padding": "3px"
         }
     },
 
@@ -53,7 +53,7 @@
         "selector": "[level < '3']",
         "style": {
             "shape": "ellipse",
-            "content": "_",
+            "content": ".",
             "font-size": "1"
         }
     },
@@ -62,7 +62,7 @@
         "style": {
             "shape": "round-rectangle",
             "content": "data(label)",
-            "font-size": "12"
+            "font-size": "14"
 
         }
     },

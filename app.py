@@ -26,7 +26,7 @@ app.layout = dmc.MantineProvider(
                             dmc.Col(
                                 dmc.Group(
                                     children=[
-                                    dmc.Title("Get Ready", order=1),
+                                    dmc.Title("Lernlandkarte", order=1),
                                     ],
                                     position="center",
                                     spacing="lg"
@@ -38,7 +38,7 @@ app.layout = dmc.MantineProvider(
             ),
             dmc.Drawer(
                 id="navbar",
-                title="Get Ready",
+                title="Lernlandkarte",
                 padding="md",
                 size="300px",
                 opened= False,  

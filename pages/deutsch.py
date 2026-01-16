@@ -4,6 +4,9 @@ import dash_cytoscape as cyto
 import json
 import pages.theme as theme
 import os
+from io import BytesIO
+from svglib.svglib import svg2rlg
+from reportlab.graphics import renderPDF
 
 register_page(__name__, path="/deutsch")
 
@@ -95,8 +98,10 @@ layout = html.Div([
                                             ],
                                     )
                                 ),
-                                dmc.Button("Generate SVG", id="generate-svg-button-deutsch"),
-                                html.Div(id='image-text-deutsch')
+                                dmc.Button("Generate PDF", id="generate-pdf-button-deutsch", color="red"),
+                                html.Div(id='image-text-deutsch'),
+                                dcc.Download(id="download-pdf-deutsch"),
+                                dcc.Store(id="svg-filename-store-deutsch"),
 
                             ], value = "explorer",
                         ),
@@ -303,19 +308,15 @@ def compare_profiles(value1, value2):
 
 @callback(
     Output('cytoscape-view-deutsch', 'generateImage'),
-    Output('image-text-deutsch', 'children'),
-    Input('generate-svg-button-deutsch', 'n_clicks'),
+    Output('svg-filename-store-deutsch', 'data'),
+    Input('generate-pdf-button-deutsch', 'n_clicks'),
     State('profile-select-deutsch', 'value'),
     State('select-field-deutsch', 'value'),
-
     prevent_initial_call=True
 )
 def export_svg(n_clicks, value, fields):
-    # Trigger PNG generation
-    print(value)
-    print(fields)
-    print(profilesLabels)
-
+    """Generate SVG export with filename for PDF conversion"""
+    # Generate filename based on profile and fields
     if value == "all":
         jobName = "AlleKompetenzen"
     else:
@@ -326,25 +327,88 @@ def export_svg(n_clicks, value, fields):
             jobName = jobName.replace(" ", "")
         elif "(" in jobName:
             jobName = jobName.split("(")
-            #jobName = jobName.split(")")
             jobName = jobName[1]
             jobName = jobName.replace(")", "")
             jobName = jobName.replace(" ", "-")
-        else:
-            print(jobName)
             
-    if fields[0] == "all":
+    if isinstance(fields, list) and fields[0] == "all":
         fields = "AlleFelder"
-    filename = 'Kompetenzen-Deutsch-{0}-{1}'.format(jobName,fields)
-    print(filename)
+    elif isinstance(fields, str) and fields == "all":
+        fields = "AlleFelder"
+        
+    filename = 'Kompetenzen-Deutsch-{0}-{1}'.format(jobName, fields)
+    
     return (
         {
             'type': 'svg',  
             'action': 'download',
-            'filename': filename  # Optional filename
+            'filename': filename
         },
-        "Generating SVG. Check your downloads!"
+        filename
     )
+
+
+@callback(
+    Output('download-pdf-deutsch', 'data'),
+    Input('svg-filename-store-deutsch', 'data'),
+    prevent_initial_call=True
+)
+def convert_svg_to_pdf(filename_stored):
+    """Convert SVG to PDF after export is complete"""
+    if not filename_stored:
+        return None
+    
+    try:
+        home_dir = os.path.expanduser("~")
+        downloads_dir = os.path.join(home_dir, "Downloads")
+        svg_file = os.path.join(downloads_dir, f"{filename_stored}.svg")
+        
+        # Wait for file to be written and check if it has content
+        import time
+        for attempt in range(10):  # Try up to 10 times (5 seconds total)
+            if os.path.exists(svg_file) and os.path.getsize(svg_file) > 100:
+                break
+            time.sleep(0.5)
+        else:
+            print(f"SVG file not found or empty after waiting: {svg_file}")
+            return None
+        
+        # Read SVG file
+        with open(svg_file, 'rb') as f:
+            svg_data = f.read()
+        
+        if len(svg_data) <= 100:
+            print(f"SVG file too small: {len(svg_data)} bytes")
+            return None
+        
+        # Convert SVG to PDF
+        svg_bytes = BytesIO(svg_data)
+        drawing = svg2rlg(svg_bytes)
+        
+        if not drawing:
+            print("Failed to parse SVG file")
+            return None
+        
+        # Create PDF
+        pdf_buffer = BytesIO()
+        renderPDF.drawToFile(drawing, pdf_buffer, fmt='PDF')
+        pdf_buffer.seek(0)
+        pdf_data = pdf_buffer.getvalue()
+        
+        # Delete SVG file
+        try:
+            os.remove(svg_file)
+            print(f"SVG file deleted: {svg_file}")
+        except Exception as e:
+            print(f"Could not delete SVG file: {e}")
+        
+        return dcc.send_bytes(pdf_data, f"{filename_stored}.pdf")
+        
+    except Exception as e:
+        print(f"Error in PDF conversion: {e}")
+        import traceback
+        traceback.print_exc()
+        return None
 
 
 

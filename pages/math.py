@@ -3,6 +3,9 @@ import dash_mantine_components as dmc
 import dash_cytoscape as cyto
 import json
 import os
+from io import BytesIO
+from svglib.svglib import svg2rlg
+from reportlab.graphics import renderPDF
 
 register_page(__name__, path="/math")
 
@@ -89,8 +92,10 @@ layout = html.Div([
                                                 ],
                                     )
                                 ),
-                                dmc.Button("Generate SVG", id="generate-svg-button"),
-                                html.Div(id='image-text')
+                                dmc.Button("Generate PDF", id="generate-pdf-button", color="red"),
+                                html.Div(id='image-text'),
+                                dcc.Download(id="download-pdf-math"),
+                                dcc.Store(id="svg-filename-store-math"),
 
                             ], value = "explorer",
                         ),
@@ -224,20 +229,86 @@ def compare_profiles(value1, value2):
 
 @callback(
     Output('cytoscape-view', 'generateImage'),
-    Output('image-text', 'children'),
-    Input('generate-svg-button', 'n_clicks'),
+    Output('svg-filename-store-math', 'data'),
+    Input('generate-pdf-button', 'n_clicks'),
     prevent_initial_call=True
 )
 def export_svg(n_clicks):
-    # Trigger PNG generation
+    """Generate SVG export with filename for PDF conversion"""
+    filename = 'Lernziele-Mathematik'
     return (
         {
             'type': 'svg',  
             'action': 'download',
-            'filename': 'cytoscape_graph.svg'  # Optional filename
+            'filename': filename
         },
-        "Generating SVG. Check your downloads!"
+        filename
     )
+
+
+@callback(
+    Output('download-pdf-math', 'data'),
+    Input('svg-filename-store-math', 'data'),
+    prevent_initial_call=True
+)
+def convert_svg_to_pdf(filename_stored):
+    """Convert SVG to PDF after export is complete"""
+    if not filename_stored:
+        return None
+    
+    try:
+        home_dir = os.path.expanduser("~")
+        downloads_dir = os.path.join(home_dir, "Downloads")
+        svg_file = os.path.join(downloads_dir, f"{filename_stored}.svg")
+        
+        # Wait for file to be written and check if it has content
+        import time
+        for attempt in range(10):  # Try up to 10 times (5 seconds total)
+            if os.path.exists(svg_file) and os.path.getsize(svg_file) > 100:
+                break
+            time.sleep(0.5)
+        else:
+            print(f"SVG file not found or empty after waiting: {svg_file}")
+            return None
+        
+        # Read SVG file
+        with open(svg_file, 'rb') as f:
+            svg_data = f.read()
+        
+        if len(svg_data) <= 100:
+            print(f"SVG file too small: {len(svg_data)} bytes")
+            return None
+        
+        # Convert SVG to PDF
+        svg_bytes = BytesIO(svg_data)
+        drawing = svg2rlg(svg_bytes)
+        
+        if not drawing:
+            print("Failed to parse SVG file")
+            return None
+        
+        # Create PDF
+        pdf_buffer = BytesIO()
+        renderPDF.drawToFile(drawing, pdf_buffer, fmt='PDF')
+        pdf_buffer.seek(0)
+        pdf_data = pdf_buffer.getvalue()
+        
+        # Delete SVG file
+        try:
+            os.remove(svg_file)
+            print(f"SVG file deleted: {svg_file}")
+        except Exception as e:
+            print(f"Could not delete SVG file: {e}")
+        
+        return dcc.send_bytes(pdf_data, f"{filename_stored}.pdf")
+        
+    except Exception as e:
+        print(f"Error in PDF conversion: {e}")
+        import traceback
+        traceback.print_exc()
+        return None
+
+
 
 
 
