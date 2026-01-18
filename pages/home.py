@@ -12,7 +12,7 @@ hero = dmc.Grid(
         dmc.Col(
             dmc.Stack(
                 children=[
-                    dmc.Title("Willkommen zur Lernlandkarte", order=1),
+                    dmc.Title("Willkommen zu Lernatlas", order=1),
                     dmc.Text(
                         "Interaktive Visualisierungen der Berufsprofile und Kompetenzen — erkunde, vergleiche und exportiere Kompetenzkarten für Berufe.",
                         size="lg",
@@ -93,7 +93,7 @@ layout = dmc.Container(
         dmc.Space(h=10),
         features,
         dmc.Space(h=40),
-        dmc.Center(dmc.Text("© Lernlandkarte — Interaktive Kompetenzkarten", size="sm", color="dimmed")),
+        dmc.Center(dmc.Text("© Lernatlas — Interaktive Kompetenzkarten", size="sm", color="dimmed")),
         dmc.Space(h=30),
     ],
     fluid=True,

@@ -27,7 +27,20 @@ for element in elements:
             else:
                 germanTargets[target].append(id)
 
-data = {"jobId": [], "nTargetsGerman": [], "nTargetsMath": [], "jobName": [], "Level": [], "nTargetsGerman_Sprechen": [], "nTargetsGerman_Schreiben": [], "nTargetsGerman_Hören": [], "nTargetsGerman_Lesen": []}
+data = {
+    "jobId": [], 
+    "nTargetsGerman": [], 
+    "nTargetsMath": [], 
+    "jobName": [], 
+    "Level": [], 
+    "nTargetsGerman_Sprechen": [], 
+    "nTargetsGerman_Schreiben": [], 
+    "nTargetsGerman_Hören": [], 
+    "nTargetsGerman_Lesen": [],
+    "nTargetsMath_ZuV": [],
+    "nTargetsMath_FuR": [],
+    "nTargetsMath_GFDuZ": []
+}
 
 for jobId in germanTargets:
     print(jobId)
@@ -89,6 +102,9 @@ for element in elements:
                 mathTargets[target].append(id)
 
 data["nTargetsMath"] = [0]*len(data["jobId"])
+data["nTargetsMath_ZuV"] = [0]*len(data["jobId"])
+data["nTargetsMath_FuR"] = [0]*len(data["jobId"])
+data["nTargetsMath_GFDuZ"] = [0]*len(data["jobId"])
 
 for jobId in mathTargets:
     print(jobId)
@@ -96,6 +112,25 @@ for jobId in mathTargets:
     if jobId in data["jobId"]:
         index = data["jobId"].index(jobId)
         data["nTargetsMath"][index] = len(mathTargets[jobId])
+        
+        # Count each math field
+        ZuV = 0  # Zahlen und Variablen
+        FuR = 0  # Form und Raum
+        GFDuZ = 0  # Grössen, Funktionen, Daten und Zufall
+        
+        for target in mathTargets[jobId]:
+            # Math element IDs: e.g., "JBCoif-ZuV-1" or "JBCoif-FuR-2"
+            print(target)
+            if target.startswith("ZuV"):
+                ZuV += 1
+            elif target.startswith("FuR"):
+                FuR += 1
+            elif target.startswith("GFDuZ"):
+                GFDuZ += 1
+        
+        data["nTargetsMath_ZuV"][index] = ZuV
+        data["nTargetsMath_FuR"][index] = FuR
+        data["nTargetsMath_GFDuZ"][index] = GFDuZ
 
 print(data)
 
@@ -104,11 +139,11 @@ with open("statData.json", "w") as outfile:
 outfile.close()
 
 df = pd.DataFrame(data)
-print(df.shape)
+#print(df.shape)
 #fig = px.line_polar(df.loc("JBCoif030"), r=["nTargetsGerman_Sprechen", "nTargetsGerman_Schreiben", "nTargetsGerman_Hören", "nTargetsGerman_Lesen"], theta=["Sprechen", "Schreiben", "Hören", "Lesen"], line_close=True)
 #fig.show()            
 
 #quit()
 
-fig = px.scatter(df, x="nTargetsGerman", y="nTargetsMath", hover_data=["jobName"], color="Level")
-fig.show()
+#fig = px.scatter(df, x="nTargetsGerman", y="nTargetsMath", hover_data=["jobName"], color="Level")
+#fig.show()

@@ -308,10 +308,6 @@ def convert_svg_to_pdf(filename_stored):
         traceback.print_exc()
         return None
 
-
-
-
-
 @callback(
     Output('cytoscape-view', 'elements'),
     Input('profile-select', 'value'),
