@@ -201,11 +201,12 @@ def create_spider_plot(selected_value):
         "Grössen, Funktionen, Daten & Zufall"
     ]
     
+    # Use already normalized values from statData.json (convert to percentage 0-100)
     values_deutsch = [
-        job_row.get("nTargetsGerman_Sprechen", 0),
-        job_row.get("nTargetsGerman_Schreiben", 0),
-        job_row.get("nTargetsGerman_Hören", 0),
-        job_row.get("nTargetsGerman_Lesen", 0),
+        job_row.get("nTargetsGerman_Sprechen_relativ", 0) * 100,
+        job_row.get("nTargetsGerman_Schreiben_relativ", 0) * 100,
+        job_row.get("nTargetsGerman_Hören_relativ", 0) * 100,
+        job_row.get("nTargetsGerman_Lesen_relativ", 0) * 100,
         0,  # Placeholder für Mathe
         0,  # Placeholder für Mathe
         0,  # Placeholder für Mathe
@@ -216,9 +217,9 @@ def create_spider_plot(selected_value):
         0,  # Placeholder für Deutsch
         0,  # Placeholder für Deutsch
         0,  # Placeholder für Deutsch
-        job_row.get("nTargetsMath_ZuV", 0),
-        job_row.get("nTargetsMath_FuR", 0),
-        job_row.get("nTargetsMath_GFDuZ", 0),
+        job_row.get("nTargetsMath_ZuV_relativ", 0) * 100,
+        job_row.get("nTargetsMath_FuR_relativ", 0) * 100,
+        job_row.get("nTargetsMath_GFDuZ_relativ", 0) * 100,
     ]
     print("Values Deutsch:", values_deutsch)
     print("Values Math:", values_math)
@@ -252,7 +253,8 @@ def create_spider_plot(selected_value):
         polar=dict(
             radialaxis=dict(
                 visible=True,
-                range=[0, max(max(values_deutsch), max(values_math)) + 1]
+                range=[0, 100],
+                ticksuffix="%"
             )
         ),
         showlegend=True,

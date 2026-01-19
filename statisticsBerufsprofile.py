@@ -105,6 +105,13 @@ data["nTargetsMath"] = [0]*len(data["jobId"])
 data["nTargetsMath_ZuV"] = [0]*len(data["jobId"])
 data["nTargetsMath_FuR"] = [0]*len(data["jobId"])
 data["nTargetsMath_GFDuZ"] = [0]*len(data["jobId"])
+data["nTargetsGerman_Hören_relativ"] = [0]*len(data["jobId"])
+data["nTargetsGerman_Sprechen_relativ"] = [0]*len(data["jobId"])
+data["nTargetsGerman_Schreiben_relativ"] = [0]*len(data["jobId"])
+data["nTargetsGerman_Lesen_relativ"] = [0]*len(data["jobId"])
+data["nTargetsMath_ZuV_relativ"] = [0]*len(data["jobId"])
+data["nTargetsMath_FuR_relativ"] = [0]*len(data["jobId"])
+data["nTargetsMath_GFDuZ_relativ"] = [0]*len(data["jobId"])
 
 for jobId in mathTargets:
     print(jobId)
@@ -131,6 +138,18 @@ for jobId in mathTargets:
         data["nTargetsMath_ZuV"][index] = ZuV
         data["nTargetsMath_FuR"][index] = FuR
         data["nTargetsMath_GFDuZ"][index] = GFDuZ
+
+for i in range(len(data["jobId"])):
+    ## Normalize German target counts
+    data["nTargetsGerman_Hören_relativ"][i] = data["nTargetsGerman_Hören"][i]/max(data["nTargetsGerman_Hören"])
+    data["nTargetsGerman_Sprechen_relativ"][i] = data["nTargetsGerman_Sprechen"][i]/max(data["nTargetsGerman_Sprechen"])
+    data["nTargetsGerman_Schreiben_relativ"][i] = data["nTargetsGerman_Schreiben"][i]/max(data["nTargetsGerman_Schreiben"])
+    data["nTargetsGerman_Lesen_relativ"][i] = data["nTargetsGerman_Lesen"][i]/max(data["nTargetsGerman_Lesen"])
+    ## Normalize Math target counts
+    data["nTargetsMath_ZuV_relativ"][i] = data["nTargetsMath_ZuV"][i]/max(data["nTargetsMath_ZuV"])
+    data["nTargetsMath_FuR_relativ"][i] = data["nTargetsMath_FuR"][i]/max(data["nTargetsMath_FuR"])
+    data["nTargetsMath_GFDuZ_relativ"][i] = data["nTargetsMath_GFDuZ"][i]/max(data["nTargetsMath_GFDuZ"])
+
 
 print(data)
 

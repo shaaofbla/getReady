@@ -1,0 +1,21 @@
+{
+  "name": "lernatlas-export",
+  "version": "1.0.0",
+  "description": "Export Cytoscape graphs as images using Puppeteer",
+  "main": "exportGraphsPuppeteer.js",
+  "scripts": {
+    "export": "node exportGraphsPuppeteer.js",
+    "export:debug": "DEBUG=* node exportGraphsPuppeteer.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "keywords": [
+    "puppeteer",
+    "export",
+    "screenshot",
+    "cytoscape"
+  ],
+  "author": "",
+  "license": "ISC"
+}
