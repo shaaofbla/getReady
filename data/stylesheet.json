@@ -82,7 +82,7 @@
         }
     },
     {
-        "selector": "[classes *= 'A']",
+        "selector": "[classes *= 'B']",
         "style" : {
             "background-color": "#3CAEA3"
         }
@@ -94,7 +94,7 @@
         }
     },
     {
-        "selector": "[classes *= 'B']",
+        "selector": "[classes *= 'A']",
         "style" : {
             "background-color": "#ED553B"
         }

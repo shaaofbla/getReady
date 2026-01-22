@@ -22,6 +22,8 @@ file_path = os.path.join(BASE_DIR, 'data', 'stylesheet.json')
 with open(file_path,'r') as file:
     stylesheet=json.load(file)
 file.close()
+default_stylesheet = stylesheet.copy()
+
 
 file_path = os.path.join(BASE_DIR, 'data', 'jobIdsToJobNames.json')
 with open(file_path, 'r') as file:
@@ -117,6 +119,9 @@ layout = html.Div([
                                 searchable = True,
                                 data=profilesLabelsSelectData
                                 ),
+                                dmc.Badge("Profil A",variant="filled",size="xl",radius="xs",color="deutsch.1"),
+                                dmc.Badge("Profil B",variant="filled",size="xl",radius="xs",color="deutsch.5"),
+                                dmc.Badge("Beide",variant="filled",size="xl",radius="xs",color="deutsch.3"),
                             ], value = "compare"
                         )
                     ], 
@@ -130,6 +135,44 @@ layout = html.Div([
 )
 
 @callback(
+    Output('cytoscape-view', 'stylesheet', allow_duplicate=True),
+    Input('tabs-math', 'value'),
+    prevent_initial_call=True
+)
+def change_stylesheet(value):
+    colorA = "#f3722c"  # math.1
+    colorB = "#43aa8b"  # math.5
+    colorBoth = "#f8961e"  # math.3
+    print(value)
+    if value == "explorer":
+        return default_stylesheet
+    else:
+        new_stylesheet = [
+            {
+                "selector": "[classes *= 'A']",
+                "style": {
+                    "background-color": colorA,
+                    "border-color": colorA
+                }
+            },
+            {
+                "selector": "[classes *= 'both']",
+                "style": {
+                    "background-color": colorBoth,
+                    "border-color": colorBoth
+                }
+            },
+            {
+                "selector": "[classes *= 'B']",
+                "style": {
+                    "background-color": colorB,
+                    "border-color": colorB
+                }
+            }
+        ]
+        return stylesheet + new_stylesheet
+
+@callback(
     Output('cytoscape-view', 'elements', allow_duplicate=True),
     Input('select-fields-math', 'value'),
     Input('profile-select', 'value'),
@@ -137,10 +180,9 @@ layout = html.Div([
     prevent_initial_call = True
 )
 def select_fields(value, profile, tab):
-    print(value)
-    print(profile)
-    print(tab)
+
     elements = []
+    
     # Filter elements by field
     if value != "all":
         for element in default_elements:

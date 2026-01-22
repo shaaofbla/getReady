@@ -137,6 +137,7 @@ layout = html.Div([
     )
     ]
 )
+"""
 @callback(
         Output('cytoscape-view-deutsch', 'elements', allow_duplicate=True),
         Input('tabs-deutsch', 'value'),
@@ -148,7 +149,7 @@ def annotationHandling(value):
         return default_elements
     else:
         return default_elements 
-
+"""
 @callback(
     Output('cytoscape-view-deutsch', 'stylesheet',allow_duplicate=True),
     Input('tabs-deutsch', 'value'),

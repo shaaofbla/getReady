@@ -36,7 +36,7 @@ fig_scatter = px.scatter(
     y="nTargetsMath",
     hover_data=["jobName"],
     color="Level",
-    title="Scatter Plot: Deutsch vs Mathematik",
+    title="Scatter Plot: Deutsch vs. Mathematik",
 )
 fig_scatter.update_layout(
     xaxis_title="Anzahl Kompetenzen Deutsch",
@@ -48,15 +48,35 @@ fig_scatter.update_layout(
 fig_detail = {
     "data": [],
     "layout": {
-        "title": "Wähle einen Beruf, um Details anzusehen",
         "xaxis": {"visible": False},
         "yaxis": {"visible": False},
-        "height": 400
+        "height": 400,
+        "margin": {"l": 0, "r": 0, "t": 0, "b": 0},
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "plot_bgcolor": "rgba(0,0,0,0)"
     }
 }
 
 
 layout = html.Div([
+    dmc.Container(
+        children=[
+            dmc.Text([
+                "In der Graphik unten sehen Sie die Verteilung der Anzahl Kompetenzen in Deutsch und Mathematik für verschiedene Berufsprofile. Die Punkte sind nach ",
+                html.Em("Eidgenössisches Berufsattest (EBA)"),
+                ", ",
+                html.Em("Eidgenössisches Fähigkeitszeugnis (EFZ)"),
+                " und ",
+                html.Em("Berufsmatur (BM)"),
+                " eingefärbt. Je weiter rechts ein Punkt auf der Graphik liegt, je anspruchsvoller sind die Anforderungen in Deutsch. Je höher ein Punkt auf der Graphik liegt, je anspruchsvoller sind die Anforderungen in Mathematik. Wenn Sie einen Beruf interessiert, können Sie diesen im Dropdown rechts auswählen, um den Punkt in der Graphik zu lokalisieren und um detaillierte Informationen zu den verschiedenen Kompetenzbereichen zu erhalten."
+            ],
+                size="md",
+                style={"marginBottom": "30px", "lineHeight": "1.6"}
+            ),
+        ],
+        fluid=True,
+        p="md"
+    ),
     dmc.Grid(
         grow=True,
         children=[
@@ -79,7 +99,7 @@ layout = html.Div([
             dmc.Col(
                 [
                     dmc.Select(
-                        label="Wähle einen Beruf",
+                        label="Beruf auswählen",
                         placeholder="Wähle einen Beruf",
                         id="search-input-stats",
                         value="all",
@@ -163,14 +183,25 @@ def filter_scatter_plot(selected_value):
 )
 def create_spider_plot(selected_value):
     """Create a spider/radar plot for the selected job"""
+    import plotly.graph_objects as go
+    
     # If no job selected, return empty figure
     if selected_value == "all" or not selected_value:
         return {
             "data": [],
             "layout": {
-                "title": "Wähle einen Beruf, um Details anzusehen",
+                "title": dict(
+                    text="Wähle einen Beruf, um detaillierte Informationen zu den <br> Kompetenzbereichen Hören, Sprechen, Lesen und Schreiben<br> im Deutsch sowie Zahlen & Variablen, Form & Raum und<br> Grössen, Funktionen, Daten & Zufall in der Mathematik<br> zu erhalten.",
+                    x=0.5,
+                    xanchor='center',
+                    font=dict(size=14)
+                ),
                 "xaxis": {"visible": False},
-                "yaxis": {"visible": False}
+                "yaxis": {"visible": False},
+                "height": 400,
+                "margin": {"l": 0, "r": 0, "t": 100, "b": 0},
+                "paper_bgcolor": "rgba(0,0,0,0)",
+                "plot_bgcolor": "rgba(0,0,0,0)"
             }
         }
     
@@ -181,9 +212,18 @@ def create_spider_plot(selected_value):
         return {
             "data": [],
             "layout": {
-                "title": "Beruf nicht gefunden",
+                "title": dict(
+                    text="Beruf nicht gefunden",
+                    x=0.5,
+                    xanchor='center',
+                    font=dict(size=14)
+                ),
                 "xaxis": {"visible": False},
-                "yaxis": {"visible": False}
+                "yaxis": {"visible": False},
+                "height": 400,
+                "margin": {"l": 0, "r": 0, "t": 60, "b": 0},
+                "paper_bgcolor": "rgba(0,0,0,0)",
+                "plot_bgcolor": "rgba(0,0,0,0)"
             }
         }
     
@@ -224,7 +264,6 @@ def create_spider_plot(selected_value):
     print("Values Deutsch:", values_deutsch)
     print("Values Math:", values_math)
     # Create spider plot using plotly graph_objects
-    import plotly.graph_objects as go
     
     fig = go.Figure()
     
@@ -249,7 +288,12 @@ def create_spider_plot(selected_value):
     ))
     
     fig.update_layout(
-        title=f"Kompetenzen: {job_name}",
+        title=dict(
+            text=job_name.replace(" / ", "<br>"),
+            x=0.5,
+            xanchor='center',
+            font=dict(size=14)
+        ),
         polar=dict(
             radialaxis=dict(
                 visible=True,
@@ -258,7 +302,8 @@ def create_spider_plot(selected_value):
             )
         ),
         showlegend=True,
-        height=400
+        height=400,
+        margin=dict(t=80)
     )
     
     return fig

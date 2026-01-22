@@ -82,8 +82,6 @@ for jobId in germanTargets:
         
 print(data) 
 
-
-
 #print(data)
     
 mathTargets = {}

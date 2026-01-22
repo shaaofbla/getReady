@@ -31,6 +31,17 @@ app.layout = dmc.MantineProvider(
                                     position="center",
                                     spacing="lg"
                                 ), span=10
+                            ),
+                            dmc.Col(
+                                dmc.Group(
+                                    children=[
+                                        html.Img(
+                                            src="/assets/logo_400x400.png",
+                                            style={"height": "40px", "width": "auto"}
+                                        ),
+                                    ],
+                                    position="right",
+                                ), span=1
                             )
                         ]
                     )
@@ -45,7 +56,7 @@ app.layout = dmc.MantineProvider(
                 children=[
                     dmc.NavLink(label="Home", href="/"),
                     dmc.NavLink(label="About", href="/about"),
-                    dmc.NavLink(label="Statistik", href="/stats"),
+                    dmc.NavLink(label="Übersicht: Berufe", href="/stats"),
                     dmc.NavLink(label="Mathematik", href="/math"),
                     dmc.NavLink(label="Deutsch", href="/deutsch"),
                 ],

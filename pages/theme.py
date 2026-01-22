@@ -12,5 +12,6 @@ custom_pallete = {
 
 theme = {
     "primary" : "deutsch",
-    "colors": custom_pallete
+    "colors": custom_pallete,
+    "fontFamily": "Avenir, 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
 }
