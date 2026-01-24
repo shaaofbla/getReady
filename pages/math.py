@@ -78,6 +78,7 @@ layout = html.Div([
                                 searchable = True,
                                 data=profilesLabelsSelectData
                                 ),
+                                dmc.Space(h=20),
                                 html.Div(
                                     dmc.RadioGroup(
                                         id = "select-fields-math",
@@ -86,15 +87,16 @@ layout = html.Div([
                                         value = "all",
                                         
                                         children=[
-                                            dmc.Radio(label="Alle Felder", value="all", color="black"),
-                                            dmc.Radio(label="Zahlen und Variablen", value="ZuV", color="green"),
-                                            dmc.Radio(label="Form und Raum", value="FuR", color="blue"),
-                                            dmc.Radio(label="Grössen, Funktionen, Daten und Zufall", value="GFDuZ", color="orange")
+                                            dmc.Radio(label="Alle Felder", value="all", color="dark"),
+                                            dmc.Radio(label="Zahlen und Variablen", value="ZuV", color="categorical.3"),
+                                            dmc.Radio(label="Form und Raum", value="FuR", color="categorical.2"),
+                                            dmc.Radio(label="Grössen, Funktionen, Daten und Zufall", value="GFDuZ", color="categorical.1")
                                                 
                                                 ],
                                     )
                                 ),
-                                dmc.Button("Generate PDF", id="generate-pdf-button", color="red"),
+                                dmc.Space(h=20),
+                                dmc.Button("Generate PDF", id="generate-pdf-button", color="gray"),
                                 html.Div(id='image-text'),
                                 dcc.Download(id="download-pdf-math"),
                                 dcc.Store(id="svg-filename-store-math"),

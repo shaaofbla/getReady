@@ -5,7 +5,7 @@ import pages.theme as theme
 register_page(__name__, path="/")
 
 # Farben aus dem Projekt-Theme verwenden
-primary_color = theme.custom_pallete['deutsch'][1]
+primary_color = theme.custom_pallete['categorical'][0]
 
 hero = dmc.Stack(
     children=[
@@ -94,9 +94,9 @@ hero = dmc.Stack(
             style={"flexWrap": "wrap", "justifyContent": "center"},
             children=[
                 
-                dcc.Link(dmc.Button("Übersicht: Berufe", color=primary_color, fullWidth=True, style={"minWidth": "200px"}), href="/stats", style={"textDecoration": "none", "flex": "1 1 200px"}),
-                dcc.Link(dmc.Button("Kompetenzprofile Mathematik", variant="outline", color=primary_color, fullWidth=True, style={"minWidth": "200px"}), href="/math", style={"textDecoration": "none", "flex": "1 1 200px"}),
-                dcc.Link(dmc.Button("Kompetenzprofile Deutsch", variant="outline", color=primary_color, fullWidth=True, style={"minWidth": "200px"}), href="/deutsch", style={"textDecoration": "none", "flex": "1 1 200px"}),
+                dcc.Link(dmc.Button("Übersicht: Berufe", color="categorical.0", fullWidth=True, style={"minWidth": "200px"}), href="/stats", style={"textDecoration": "none", "flex": "1 1 200px"}),
+                dcc.Link(dmc.Button("Kompetenzprofile Mathematik", color="categorical.2", fullWidth=True, style={"minWidth": "200px"}), href="/math", style={"textDecoration": "none", "flex": "1 1 200px"}),
+                dcc.Link(dmc.Button("Kompetenzprofile Deutsch", color="categorical.4", fullWidth=True, style={"minWidth": "200px"}), href="/deutsch", style={"textDecoration": "none", "flex": "1 1 200px"}),
             ],
         ),
     ],

@@ -83,6 +83,7 @@ layout = html.Div([
                                 searchable = True,
                                 data=profilesLabelsSelectData
                                 ),
+                                dmc.Space(h=20),
                                 html.Div(
                                     dmc.RadioGroup(
                                         id = "select-field-deutsch",
@@ -90,15 +91,16 @@ layout = html.Div([
                                         orientation="vertical",
                                         value="all",
                                         children =[
-                                            dmc.Radio(label="Alle", value="all",color="deutsch.7"),
-                                            dmc.Radio(label="Hören", value="Hören", color="deutsch.4"),
-                                            dmc.Radio(label="Lesen", value="Lesen", color="deutsch.2"),
-                                            dmc.Radio(label="Sprechen", value="Sprechen", color="deutsch.6"),
-                                            dmc.Radio(label="Schreiben", value="Schreiben", color="deutsch.0")
+                                            dmc.Radio(label="Alle", value="all",color="dark"),
+                                            dmc.Radio(label="Hören", value="Hören", color="categorical.4"),
+                                            dmc.Radio(label="Lesen", value="Lesen", color="categorical.1"),
+                                            dmc.Radio(label="Sprechen", value="Sprechen", color="categorical.0"),
+                                            dmc.Radio(label="Schreiben", value="Schreiben", color="categorical.2")
                                             ],
                                     )
                                 ),
-                                dmc.Button("Generate PDF", id="generate-pdf-button-deutsch", color="red"),
+                                dmc.Space(h=20),
+                                dmc.Button("Generate PDF", id="generate-pdf-button-deutsch", color="gray"),
                                 html.Div(id='image-text-deutsch'),
                                 dcc.Download(id="download-pdf-deutsch"),
                                 dcc.Store(id="svg-filename-store-deutsch"),

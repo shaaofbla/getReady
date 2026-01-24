@@ -1,17 +1,20 @@
 custom_pallete = {
-    'deutsch' : ["#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b","#1062ae","#080b0e" ],
-    }
+    'deutsch': ["#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b","#1062ae","#080b0e"],
+    'categorical': ["#4E79A7", "#F28E2B", "#E15759", "#76B7B2", "#59A14F", "#EDC948", "#B07AA1", "#FF9DA7"]
+}
 
-#f94144 #d46668 #b70609 #7a0406
-#f3722c #cb7e54 #a33f09 #6d2a06
-#f8961e #cc924a #a25b05 #6c3d03
-#f9c74f #d7b971 #be8806 #7f5b04
-#90be6d #92ae7d #557c37 #395325
-#43aa8b #589583 #286653 #1b4438
-#577590 #627485 #344656 #232f3a
+# Kategorische Palette (colorblind-safe, maximal unterscheidbar):
+# #4E79A7 - Blau
+# #F28E2B - Orange  
+# #E15759 - Rot
+# #76B7B2 - Türkis
+# #59A14F - Grün
+# #EDC948 - Gelb
+# #B07AA1 - Lila
+# #FF9DA7 - Rosa
 
 theme = {
-    "primary" : "deutsch",
+    "primary": "categorical",
     "colors": custom_pallete,
     "fontFamily": "Avenir, 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
 }
