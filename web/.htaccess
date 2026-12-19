@@ -1,0 +1,33 @@
+# Lernatlas – Apache config for Infomaniak web hosting
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Keep the old Dash URLs working: /math -> /math.html, etc.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Compress text assets (germanElements.json is ~880 KB uncompressed)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+AddType application/javascript .js .mjs
+AddType application/json .json
+
+# Caching: images for a month. Pages, scripts, styles and data revalidate on every visit
+# (unchanged files come back as a cheap 304), so an upload shows up at once.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/gif "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|mjs|css|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

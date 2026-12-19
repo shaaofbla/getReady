@@ -1,0 +1,106 @@
+[   
+    {
+        "selector": "node",
+        "style": {
+            "content": "data(id)",
+            "text-halign": "center",
+            "text-valign": "center",
+            "text-wrap": "wrap",
+            "text-max-width": "22px",
+            "width": "label",
+            "height": "label",
+            "background-color": "#4E79A7",
+            "shape": "ellipse",
+            "padding": "3px"
+        }
+    },
+
+
+    {
+        "selector": "[field = 'Schreiben']",
+        "style": {
+            "content": "data(label)",
+            "background-color":"#E15759",
+            "border-color":"#FF9DA7",
+            "border-width":"1px",
+            "shape": "rectangle",
+            "font-size": "2"
+        }
+    },
+    {
+        "selector": "[field = 'Lesen']",
+        "style": {
+            "content": "data(label)",
+            "border-color": "#EDC948",
+            "background-color": "#F28E2B",
+            "border-width": "1px",
+            "shape": "rectangle",
+            "font-size": "2"
+        }
+    },
+    {
+        "selector": "[field = 'Hören']",
+        "style": {
+            "content": "data(label)",
+            "background-color":"#59A14F",
+            "border-color": "#76B7B2",
+            "border-width": "1px",
+            "shape": "rectangle",
+            "font-size": "2"
+        }
+    },
+    {
+        "selector": "[field = 'Sprechen']",
+        "style": {
+            "content": "data(label)",
+            "background-color":"#4E79A7",
+            "border-color": "#B07AA1",
+            "border-width": "2px",
+            "shape": "rectangle",
+            "font-size": "2"
+        }
+    },
+    {
+        "selector": "[level < '3']",
+        "style": {
+            "shape": "ellipse",
+            "content": ".",
+            "font-size": "1"
+        }
+    },
+    {
+        "selector": "[level < '2']",
+        "style": {
+            "shape": "round-rectangle",
+            "content": "data(label)",
+            "font-size": "8"
+
+        }
+    },
+    {
+        "selector": "[level <= '0']",
+        "style": {
+            "shape": "round-rectangle",
+            "content": "data(label)",
+            "font-size": "18"
+
+        }
+    },
+    {
+        "selector": "edge",
+        "style" : {
+            "curve-style": "round-taxi",
+            "width": "1px"
+        }
+    },
+    {
+        "selector": "[nodeLevel = 3]",
+        "style": {
+            "label": "data(targetLevel)",
+            "font-size": "8"
+
+        }
+    }
+
+
+]

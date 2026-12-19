@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Übersicht: Berufe – Lernatlas</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/tom-select.default.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <p class="stats-intro">In der Graphik unten sehen Sie die Verteilung der Anzahl Kompetenzen in Deutsch und Mathematik für verschiedene Berufsprofile. Die Punkte sind nach <em>Eidgenössisches Berufsattest (EBA)</em>, <em>Eidgenössisches Fähigkeitszeugnis (EFZ)</em> und <em>Berufsmatur (BM)</em> eingefärbt. Je weiter rechts ein Punkt auf der Graphik liegt, je anspruchsvoller sind die Anforderungen in Deutsch. Je höher ein Punkt auf der Graphik liegt, je anspruchsvoller sind die Anforderungen in Mathematik. Wenn Sie einen Beruf interessiert, können Sie diesen im Dropdown rechts auswählen, um den Punkt in der Graphik zu lokalisieren und um detaillierte Informationen zu den verschiedenen Kompetenzbereichen zu erhalten.</p>
+    </div>
+    <div class="stats-layout">
+      <div class="card"><div id="scatter-plot"></div></div>
+      <div>
+        <div class="field" style="margin-bottom:20px">
+          <label class="label" for="search-input-stats">Beruf auswählen</label>
+          <select id="search-input-stats" placeholder="Wähle einen Beruf"></select>
+        </div>
+        <div class="card"><div id="detail-plot"></div></div>
+      </div>
+    </div>
+  </main>
+  <script src="vendor/tom-select.complete.min.js"></script>
+  <script src="vendor/plotly-strict.min.js"></script>
+  <script type="module" src="js/stats.js"></script>
+</body>
+</html>

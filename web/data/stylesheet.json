@@ -1,0 +1,103 @@
+[
+    {
+        "selector": "node",
+        "style": {
+            "content": "data(id)",
+            "text-halign": "center",
+            "text-valign": "center",
+            "text-wrap": "wrap",
+            "text-max-width": "40px",
+            "width": "label",
+            "height": "label",
+            "background-color": "#4E79A7",
+            "shape": "ellipse",
+            "padding": "3px"
+        }
+    },
+
+
+    {
+        "selector": "[id *= 'ZuV']",
+        "style": {
+            "content": "data(label)",
+            "background-color":"#76B7B2",
+            "border-color":"#59A14F",
+            "border-width":"1px",
+            "shape": "rectangle",
+            "font-size": "4"
+        }
+    },
+    {
+        "selector": "[id *= 'FuR']",
+        "style": {
+            "content": "data(label)",
+            "border-color": "#E15759",
+            "background-color": "#FF9DA7",
+            "border-width": "1px",
+            "shape": "rectangle",
+            "font-size": "4"
+        }
+    },
+    {
+        "selector": "[id *= 'GFDuZ']",
+        "style": {
+            "content": "data(label)",
+            "background-color":"#EDC948",
+            "border-color": "#F28E2B",
+            "border-width": "1px",
+            "shape": "rectangle",
+            "font-size": "4"
+        }
+    },
+    {
+        "selector": "[level < '3']",
+        "style": {
+            "shape": "ellipse",
+            "content": ".",
+            "font-size": "1"
+        }
+    },
+    {
+        "selector": "[level < '2']",
+        "style": {
+            "shape": "round-rectangle",
+            "content": "data(label)",
+            "font-size": "14"
+
+        }
+    },
+    {
+        "selector": "edge",
+        "style" : {
+            "curve-style": "round-taxi",
+            "width": "1px"
+        }
+    },
+    {
+        "selector": "[edgeLevel = 3]",
+        "style": {
+            "source-label": "data(targetLevel)",
+            "font-size": "8",
+            "source-text-offset": "20%"
+        }
+    },
+    {
+        "selector": "[classes *= 'B']",
+        "style" : {
+            "background-color": "#76B7B2"
+        }
+    },
+    {
+        "selector": "[classes *= 'both']",
+        "style" : {
+            "background-color": "#EDC948"
+        }
+    },
+    {
+        "selector": "[classes *= 'A']",
+        "style" : {
+            "background-color": "#E15759"
+        }
+    }
+
+]

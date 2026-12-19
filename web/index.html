@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lernatlas</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="home">
+    <div class="hero-title">
+      <img src="assets/logo_blue_400x400.png" alt="">
+      <h1>Willkommen zu Lernatlas</h1>
+    </div>
+    <p class="lead">Interaktive Visualisierungen der Kompetenzen für verschiedene Berufsprofile — erkunde und vergleiche. Die App stellt die Daten des BKD Kompetenzrasters für Deutsch und Mathematik übersichtlich dar, um für Lernende das Lernen sichtbarer zu machen und bei der schulischen Selbsteinschätzung während der Berufswahl zu unterstützen.</p>
+
+    <section class="card flow">
+      <div class="flow-row">
+        <div class="img">
+          <a href="https://app-p-kompetenzraster.azurewebsites.net/#/" target="_blank" rel="noopener">
+            <img src="assets/Kompetenzraster.png" alt="BKD Kompetenzraster">
+          </a>
+        </div>
+        <div class="arrow arrow-right">→</div>
+        <div class="arrow arrow-down">↓</div>
+        <div class="img"><img src="assets/Beispiel-Karte.png" alt="Beispiel einer Kompetenzkarte"></div>
+      </div>
+      <p class="caption">Vom Kompetenzraster zur interaktiven Visualisierung</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn" style="background:var(--cat-0)" href="stats.html">Übersicht: Berufe</a>
+      <a class="btn" style="background:var(--cat-2)" href="math.html">Kompetenzprofile Mathematik</a>
+      <a class="btn" style="background:var(--cat-4)" href="deutsch.html">Kompetenzprofile Deutsch</a>
+    </div>
+
+    <p class="footer">© Lernatlas — Interaktive Kompetenzkarten</p>
+  </main>
+  <script type="module">import { mountNav } from './js/nav.js'; mountNav();</script>
+</body>
+</html>
